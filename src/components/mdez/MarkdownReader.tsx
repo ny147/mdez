@@ -5,6 +5,7 @@ import React, {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
   createElement,
+  isValidElement,
   useEffect,
   useMemo,
   useRef,
@@ -17,6 +18,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 
 import { MarkdownCodeBlock } from "@/components/mdez/MarkdownCodeBlock";
+import { MarkdownMermaidBlock } from "@/components/mdez/MarkdownMermaidBlock";
 import { extractHeadings } from "@/lib/headings";
 import { normalizeMathDelimiters } from "@/lib/markdown-math";
 
@@ -30,6 +32,19 @@ function displayTitle(title: string) {
   return title.toLowerCase() === "untitled.md"
     ? "Untitled Document"
     : title.replace(/\.(?:md|markdown)$/i, "");
+}
+
+function renderCodeBlock({ children }: { children?: ReactNode }) {
+  if (
+    isValidElement<{ className?: string; children?: ReactNode }>(children)
+    && children.type === "code"
+    && children.props.className?.split(/\s+/).includes("language-mermaid")
+  ) {
+    const source = typeof children.props.children === "string" ? children.props.children : "";
+    return <MarkdownMermaidBlock source={source.replace(/\n$/, "")} />;
+  }
+
+  return <MarkdownCodeBlock>{children}</MarkdownCodeBlock>;
 }
 
 export function MarkdownReader({
@@ -160,14 +175,12 @@ export function MarkdownReader({
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkMath]}
           rehypePlugins={[
-            rehypeHighlight,
+            [rehypeHighlight, { plainText: ["mermaid"] }],
             [rehypeKatex, { throwOnError: false }]
           ]}
           components={{
             ...headingComponents,
-            pre: ({ children }: { children?: ReactNode }) => (
-              <MarkdownCodeBlock>{children}</MarkdownCodeBlock>
-            )
+            pre: renderCodeBlock
           }}
           skipHtml
         >
