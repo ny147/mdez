@@ -14,7 +14,8 @@ Mdez is a local-first Markdown workspace for reading, editing, organizing, and s
 - **Own your files.** Export a page or book for partial portability, or download a complete, restorable Local Library backup.
 - **Share when you choose.** Publish an unlisted, read-only Quick Share or copy a library into a key-protected group workspace.
 
-Mdez renders GitHub Flavored Markdown, syntax-highlighted code blocks, and KaTeX math.
+Mdez renders GitHub Flavored Markdown, syntax-highlighted code blocks, KaTeX math, and Mermaid diagrams.
+Use a fenced code block labeled `mermaid` to embed a mind map, flowchart, or other Mermaid diagram in Read, Split preview, or Quick Share. Diagrams render in the browser, and wide diagrams scroll within the preview. Open **Diagram source** to view or copy the original code. If a diagram cannot render, its source appears automatically.
 
 On desktop, drag the Library sidebar's right edge to widen or narrow it (240–480 px).
 You can also focus the divider and use Left/Right arrows or Home/End. Double-click
